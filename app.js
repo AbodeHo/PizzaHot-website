@@ -14,7 +14,7 @@ const menuData = [
     name_en: "Four Seasons",
     desc_ar: "فليفلة، بندورة، زيتون، فطر",
     desc_en: "Peppers, Tomatoes, Olives, Mushrooms",
-    prices: { xsmall: "500", small: 850, medium: 1100, large: 1650 },
+    prices: {  xsmall: "500", small: 850, medium: 1100, large: 1650 },
     image: "images/pizzas/فصول.jpg"
   },
   {
@@ -24,7 +24,7 @@ const menuData = [
     name_en: "Mushroom",
     desc_ar: "صوص، جبنة، فطر",
     desc_en: "Sauce, Cheese, Mushroom",
-    prices: { xsmall: "500", small: 850, medium: 1100, large: 1650 },
+    prices: {  xsmall: "500", small: 850, medium: 1100, large: 1650 },
     image: "images/pizzas/mushroom.png"
   },
   {
@@ -34,7 +34,7 @@ const menuData = [
     name_en: "Corn",
     desc_ar: "صوص، جبنة، ذرة",
     desc_en: "Sauce, Cheese, Corn",
-    prices: { xsmall: "500", small: 850, medium: 1100, large: 1650 },
+    prices: {  xsmall: "500", small: 850, medium: 1100, large: 1650 },
     image: "images/pizzas/ذرة.jpg"
   },
   {
@@ -44,7 +44,7 @@ const menuData = [
     name_en: "Margherita",
     desc_ar: "صوص، جبنة",
     desc_en: "Sauce, Cheese",
-    prices: { xsmall: "500", small: 850, medium: 1100, large: 1650 },
+    prices: {  xsmall: "500", small: 850, medium: 1100, large: 1650 },
     image: "images/pizzas/مرغريتا.jpg"
   },
   {
@@ -190,7 +190,7 @@ const menuData = [
     name_en: "Mixed Cold Meats",
     desc_ar: "صوص، جبنة، سلامي، بيبيروني، هوت دوغ، حبش مدخن",
     desc_en: "Sauce, Cheese, Salami, Pepperoni, Hot Dog, Smoked Turkey",
-    prices: { xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
+    prices: {  xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
     image: "images/pizzas/لحومات باردة.jpg"
   },
 
@@ -212,7 +212,7 @@ const menuData = [
     name_en: "Third and Third Pizza",
     desc_ar: "صوص، جبنة، هوت دوغ، شيش، سجق",
     desc_en: "Sauce, Cheese, Hot Dog, Shish, Sausage",
-    prices: { xsmall: "XXX", small: 1150, medium: 1600, large: 2200 },
+    prices: {  xsmall: "XXX", small: 1150, medium: 1600, large: 2200 },
     image: "images/pizzas/كل تلت شكل.jpg"
   },
   {
@@ -399,12 +399,27 @@ const langButtons = document.querySelectorAll('.lang-btn');
 const modal = document.getElementById('pizzaModal');
 const closeModal = document.getElementById('closeModal');
 
-/**
- * Format price with thousands separator
- */
-function formatPrice(num) {
-  if (num === '' || num == null) return '';
-  return new Intl.NumberFormat().format(num);
+// Keep size order consistent between cards and details.
+const pizzaSizes = [
+  { key: "xsmall", ar: "صغير جداً", en: "XSmall" },
+  { key: "small", ar: "صغير", en: "Small" },
+  { key: "medium", ar: "وسط", en: "Medium" },
+  { key: "large", ar: "كبير", en: "Large" }
+];
+
+function isValidPrice(price) {
+  if (typeof price === 'number') return Number.isFinite(price) && price >= 0;
+  return typeof price === 'string' && /^\d+(?:\.\d+)?$/.test(price.trim());
+}
+
+// Preserve the entered value, including decimal precision, without conversion.
+function formatPrice(price) {
+  return isValidPrice(price) ? String(price) : '';
+}
+
+function getStartingPrice(prices) {
+  const size = pizzaSizes.find(size => isValidPrice(prices[size.key]));
+  return size ? prices[size.key] : undefined;
 }
 
 /**
@@ -527,8 +542,10 @@ function renderPizzas() {
 
       let priceDisplay = '';
       if (item.prices) {
-        const minPrice = item.prices.small;
-        priceDisplay = currentLang === 'ar' ? `بدءاً من ${formatPrice(minPrice)}` : `From ${formatPrice(minPrice)}`;
+        const startingPrice = formatPrice(getStartingPrice(item.prices));
+        if (startingPrice !== '') {
+          priceDisplay = currentLang === 'ar' ? `يبدأ من ${startingPrice}` : `Starting from ${startingPrice}`;
+        }
       } else {
         priceDisplay = formatPrice(item.price);
       }
@@ -577,32 +594,21 @@ window.openItemDetails = function (id) {
   // Reset crust container
   crustContainer.innerHTML = '';
 
-  function getPriceHtml(price) {
-    const oldSyp = price === '' || price == null ? '' : price * 100;
-    return `
-      <div class="dual-price-wrapper">
-        <div class="price-box new">
-          <span class="price-label">${currentLang === 'ar' ? 'السعر الجديد' : 'New SYP'}</span>
-          <span class="price-value">${formatPrice(price)}</span>
-        </div>
-        <div class="price-box old">
-          <span class="price-label">${currentLang === 'ar' ? 'السعر القديم' : 'Old SYP'}</span>
-          <span class="price-value">${formatPrice(oldSyp)}</span>
-        </div>
-      </div>
-    `;
-  }
-
   if (item.prices) {
-    // Show sizes + Initial Small price
-    const initialPrice = item.prices.small;
+    const availableSizes = pizzaSizes.filter(size => Object.prototype.hasOwnProperty.call(item.prices, size.key));
+    const initialSize = availableSizes.find(size => isValidPrice(item.prices[size.key]));
     priceContainer.innerHTML = `
-        ${getPriceHtml(initialPrice)}
         <div class="size-selector">
-            <button class="size-btn" data-size="xsmall" onclick="updatePrice(${item.id}, 'xsmall', this)">${currentLang === 'ar' ? 'صغير جداً' : 'XSmall'}</button>
-            <button class="size-btn active" data-size="small" onclick="updatePrice(${item.id}, 'small', this)">${currentLang === 'ar' ? 'صغير' : 'Small'}</button>
-            <button class="size-btn" data-size="medium" onclick="updatePrice(${item.id}, 'medium', this)">${currentLang === 'ar' ? 'وسط' : 'Medium'}</button>
-            <button class="size-btn" data-size="large" onclick="updatePrice(${item.id}, 'large', this)">${currentLang === 'ar' ? 'كبير' : 'Large'}</button>
+          ${availableSizes.map(size => {
+            const active = size.key === initialSize?.key;
+            return `
+            <button class="size-btn${active ? ' active' : ''}" data-size="${size.key}" aria-pressed="${active}" onclick="selectSize(this)">
+              <span class="size-details">
+                <span>${size[currentLang]}</span>
+                <span class="price-value">${formatPrice(item.prices[size.key])}</span>
+              </span>
+            </button>`;
+          }).join('')}
         </div>
     `;
 
@@ -621,7 +627,11 @@ window.openItemDetails = function (id) {
         </div>
     `;
   } else {
-    priceContainer.innerHTML = getPriceHtml(item.price);
+    priceContainer.innerHTML = `
+      <div class="price-box">
+        <span class="price-value">${formatPrice(item.price)}</span>
+      </div>
+    `;
   }
 
   modal.style.display = 'flex';
@@ -637,34 +647,13 @@ window.selectCrust = function (btn) {
   btn.classList.add('active');
 };
 
-window.updatePrice = function (id, size, button) {
-  const item = menuData.find(p => p.id === id);
-  if (!item || !item.prices) return;
-  const price = item.prices[size];
-
-  // Update active class
-  const selectedButton = button || document.querySelector(`.size-btn[data-size="${size}"]`);
-  const selector = selectedButton ? selectedButton.closest('.size-selector') : null;
-  if (selector) {
-    selector.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
-    selectedButton.classList.add('active');
-  }
-
-  // Update Dual Price Display
-  const oldSyp = price === '' || price == null ? '' : price * 100;
-  const wrapper = document.querySelector('.dual-price-wrapper');
-  if (wrapper) {
-    wrapper.innerHTML = `
-      <div class="price-box new">
-        <span class="price-label">${currentLang === 'ar' ? 'السعر الجديد' : 'New SYP'}</span>
-        <span class="price-value">${formatPrice(price)}</span>
-      </div>
-      <div class="price-box old">
-        <span class="price-label">${currentLang === 'ar' ? 'السعر القديم' : 'Old SYP'}</span>
-        <span class="price-value">${formatPrice(oldSyp)}</span>
-      </div>
-    `;
-  }
+window.selectSize = function (button) {
+  const selector = button.closest('.size-selector');
+  selector.querySelectorAll('.size-btn').forEach(btn => {
+    const active = btn === button;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 };
 
 
