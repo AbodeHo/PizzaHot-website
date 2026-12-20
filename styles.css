@@ -34,7 +34,7 @@
     --glass-bg: rgba(18, 18, 26, 0.6);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
-    --blur: blur(12px) saturate(130%);
+    --blur: blur(20px) saturate(150%);
 
     /* ---------- Typography ---------- */
     --heading-font: 'Playfair Display SC', 'Cairo', Georgia, serif;
@@ -86,7 +86,8 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background-image:
         radial-gradient(ellipse at top left, rgba(220, 38, 38, 0.09) 0%, transparent 50%),
-        radial-gradient(ellipse at bottom right, rgba(202, 138, 4, 0.06) 0%, transparent 50%);
+        radial-gradient(ellipse at bottom right, rgba(202, 138, 4, 0.06) 0%, transparent 50%),
+        var(--bg-main);
 }
 
 [lang="ar"],
@@ -153,8 +154,8 @@ h1, h2, h3 {
     gap: 1rem;
     min-height: var(--header-height);
     background: rgba(5, 5, 7, 0.72);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
     padding: clamp(0.5rem, 2vw, 0.85rem) clamp(1rem, 3vw, 1.75rem);
@@ -176,7 +177,8 @@ h1, h2, h3 {
     height: clamp(44px, 10vw, 72px);
     width: auto;
     object-fit: contain;
-    filter: brightness(0) invert(1);
+    filter: invert(1) contrast(200%) brightness(120%);
+    mix-blend-mode: screen;
     transition: var(--transition);
     flex-shrink: 0;
 }
@@ -364,12 +366,12 @@ h1, h2, h3 {
 }
 
 .steam-particle {
-    width: clamp(18px, 5vw, 36px);
-    height: clamp(36px, 10vw, 72px);
-    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    width: clamp(28px, 7vw, 55px);
+    height: clamp(55px, 14vw, 110px);
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
     border-radius: 50%;
     animation: steamPro 4s infinite ease-in-out;
-    filter: blur(5px);
+    will-change: transform, opacity;
 }
 
 .steam-particle:nth-child(2) { animation-delay: 0.8s; }
@@ -399,13 +401,7 @@ h1, h2, h3 {
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 0;
-}
-
-/* Keep menu content above the floating layer */
-.menu-section > .container {
-    position: relative;
-    z-index: 1;
+    z-index: -1;
 }
 
 /* Filter Tabs */
@@ -418,8 +414,8 @@ h1, h2, h3 {
     top: calc(var(--header-height) + 20px);
     z-index: 95;
     background: rgba(5, 5, 7, 0.75);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
     padding: clamp(0.6rem, 1.8vw, 0.85rem) clamp(0.5rem, 2vw, 1rem);
     border-bottom: 1px solid var(--border-color);
     transition: var(--transition);
@@ -478,7 +474,7 @@ h1, h2, h3 {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: var(--transition);
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     position: relative;
     text-align: center;
     cursor: pointer;
@@ -598,6 +594,9 @@ h1, h2, h3 {
 }
 
 .pizza-price {
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
     font-family: var(--body-font);
     font-size: clamp(1rem, 3.2vw, 1.5rem);
     font-weight: 800;
@@ -804,9 +803,8 @@ h1, h2, h3 {
 .price-section { margin-bottom: 1.5rem; }
 .modal-price-tag { margin-bottom: 1.25rem; }
 
-.dual-price-wrapper {
+.price-box {
     display: flex;
-    gap: clamp(0.75rem, 2vw, 1.25rem);
     margin-bottom: 1.75rem;
     background: rgba(255, 255, 255, 0.03);
     padding: clamp(1rem, 3vw, 1.5rem);
@@ -814,55 +812,24 @@ h1, h2, h3 {
     border: 1px solid var(--border-color);
 }
 
-.price-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.price-box.new {
-    border-right: 1px solid var(--border-color);
-    padding-right: clamp(0.75rem, 2vw, 1.25rem);
-}
-
-[dir="rtl"] .price-box.new {
-    border-right: none;
-    border-left: 1px solid var(--border-color);
-    padding-right: 0;
-    padding-left: clamp(0.75rem, 2vw, 1.25rem);
-}
-
-.price-box .price-label {
-    font-family: var(--body-font);
-    font-size: clamp(0.68rem, 2vw, 0.82rem);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-muted);
-    font-weight: 700;
-}
-
-.price-box .price-value {
+.price-value {
     font-family: var(--body-font);
     font-size: clamp(1.5rem, 5vw, 2.2rem);
     font-weight: 800;
     letter-spacing: -0.5px;
     line-height: 1.1;
+    min-height: 1.1em;
+    overflow-wrap: anywhere;
 }
 
-.price-box.new .price-value {
+.price-box .price-value {
     background: linear-gradient(135deg, var(--primary-light), var(--primary));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.price-box.old .price-value {
-    color: var(--text-soft);
-    opacity: 0.7;
-}
-
-.price-box .price-value::after {
+.price-value:not(:empty)::after {
     content: ' SYP';
     font-size: 0.55em;
     font-weight: 600;
@@ -883,8 +850,8 @@ h1, h2, h3 {
 
 /* Size Selector */
 .size-selector {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
     margin-top: 0.75rem;
 }
@@ -904,6 +871,17 @@ h1, h2, h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.size-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.size-btn .price-value {
+    font-size: 1em;
 }
 
 .size-btn:hover {
@@ -965,11 +943,9 @@ h1, h2, h3 {
 }
 
 .crust-img {
-    width: clamp(64px, 18vw, 100px);
-    height: clamp(64px, 18vw, 100px);
+    width: 100%;
+    max-height: 70px;
     object-fit: contain;
-    display: block;
-    pointer-events: none;
 }
 
 .crust-btn:hover {
@@ -996,47 +972,61 @@ h1, h2, h3 {
     max-height: 30px;
     object-fit: contain;
     pointer-events: none;
-    display: block;
-    visibility: visible;
-    animation: floatVeg var(--duration) ease-in-out infinite;
-    animation-delay: var(--delay);
     will-change: transform, opacity;
-    --tx: 18px;
-    --ty: -28px;
-    --opacity-multiplier: 1;
+    animation-name: floatVeg;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    /* CSS vars are set WITH their units by JS — no calc() needed, avoids mobile Safari parsing failures */
+    animation-duration: var(--fi-dur, 20s);
+    animation-delay: var(--fi-delay, 0s);
+}
+
+/* Pause all floating items via a single class toggle on the container */
+.floating-bg.paused .floating-item {
+    animation-play-state: paused;
 }
 
 @keyframes floatVeg {
     0% {
-        transform: translate3d(0, 0, 0) scale(var(--scale)) rotate(var(--rotate));
-        opacity: calc(var(--opacity-low) * var(--opacity-multiplier));
+        transform: translate3d(0, 0, 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot, 0deg));
+        opacity: 0.08;
     }
     50% {
-        transform: translate3d(var(--tx), var(--ty), 0) scale(var(--scale)) rotate(var(--rotate-mid));
-        opacity: calc(var(--opacity-high) * var(--opacity-multiplier));
+        transform: translate3d(var(--fi-dx, 18px), var(--fi-dy, -28px), 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot-mid, 10deg));
+        opacity: 0.18;
     }
     100% {
-        transform: translate3d(0, 0, 0) scale(var(--scale)) rotate(var(--rotate));
-        opacity: calc(var(--opacity-low) * var(--opacity-multiplier));
+        transform: translate3d(0, 0, 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot, 0deg));
+        opacity: 0.08;
     }
 }
 
-#floatingBg.anim-paused .floating-item {
-    animation-play-state: paused;
-}
-
-@media (max-width: 768px) {
-    .floating-item {
-        display: block;
-        visibility: visible;
-        width: 18px;
-        height: 18px;
-        max-width: 18px;
-        max-height: 18px;
-        animation-duration: calc(var(--duration) * 1.6);
-        --tx: 8px;
-        --ty: -12px;
-        --opacity-multiplier: 2;
+/* Separate lighter keyframe for mobile — smaller movement, lower opacity */
+@keyframes floatVegMobile {
+    0% {
+        transform: translate3d(0, 0, 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot, 0deg));
+        opacity: 0.06;
+    }
+    50% {
+        transform: translate3d(8px, -12px, 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot-mid, 5deg));
+        opacity: 0.15;
+    }
+    100% {
+        transform: translate3d(0, 0, 0)
+                   scale(var(--fi-scale, 1))
+                   rotate(var(--fi-rot, 0deg));
+        opacity: 0.06;
     }
 }
 
@@ -1058,13 +1048,11 @@ h1, h2, h3 {
 }
 
 .map-card {
-    background: var(--bg-card);
+    background: var(--bg-card-solid);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow: var(--glass-shadow);
-    backdrop-filter: var(--blur);
-    -webkit-backdrop-filter: var(--blur);
     transition: var(--transition);
 }
 
@@ -1096,13 +1084,11 @@ h1, h2, h3 {
 }
 
 .action-card {
-    background: var(--bg-card);
+    background: var(--bg-card-solid);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
     padding: clamp(1.25rem, 4vw, 2rem);
     text-align: center;
-    backdrop-filter: var(--blur);
-    -webkit-backdrop-filter: var(--blur);
     box-shadow: var(--glass-shadow);
     transition: var(--transition);
     display: flex;
@@ -1353,7 +1339,6 @@ h1, h2, h3 {
 @media (max-width: 768px) {
     .nav-header { padding: 8px 8px 0; }
     .pizza-animation-box { transform: scale(1.15); }
-    .steam-container { display: none; }
     .contact-section { padding: 2.5rem 0; }
     .branch-item { padding: 0.85rem; }
     .modal-overlay { padding: 0; }
@@ -1367,9 +1352,42 @@ h1, h2, h3 {
         max-height: 38vh;
         padding: 1rem;
     }
+
+    /* Mobile perf: swap backdrop-filter for solid backgrounds */
+    .nav-container {
+        background: rgba(5, 5, 7, 0.96);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .filter-tabs {
+        background: rgba(5, 5, 7, 0.98);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    /* Disable heavy animations on mobile */
+    .steam-container { display: none; }
+
+    /* Mobile: keep all 100 elements but make them smaller, slower, lighter */
+    .floating-item {
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        animation-name: floatVegMobile;
+        /* --fi-dur-mob is pre-calculated in JS as dur * 1.6 + 's', no calc() needed */
+        animation-duration: var(--fi-dur-mob, 32s);
+    }
+
+    /* Remove blend mode on mobile nav logo */
+    .nav-logo { mix-blend-mode: normal; }
+
+    /* Fix image sizes for animated canvas to prevent layout shifts */
+    #pizzaCanvas { width: 100%; height: 100%; }
 }
 
 @media (max-width: 380px) {
+    .size-selector { grid-template-columns: 1fr; }
     .logo-text { font-size: 0.95rem; }
     .nav-logo { height: 42px; }
     .lang-btn { padding: 0.35rem 0.55rem; font-size: 0.7rem; }
