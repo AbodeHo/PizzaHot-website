@@ -202,7 +202,7 @@ const menuData = [
     name_en: "Half and Half Pizza",
     desc_ar: "حسب الطلب",
     desc_en: "As per order",
-    prices: { xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
+    prices: { xsmall: "XXX", small: 1000, medium: 1400, large: 2050 },
     image: "images/pizzas/مشكلة.jpg"
   },
   {
@@ -212,7 +212,7 @@ const menuData = [
     name_en: "Third and Third Pizza",
     desc_ar: "صوص، جبنة، هوت دوغ، شيش، سجق",
     desc_en: "Sauce, Cheese, Hot Dog, Shish, Sausage",
-    prices: { xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
+    prices: { xsmall: "XXX", small: 1150, medium: 1600, large: 2200 },
     image: "images/pizzas/كل تلت شكل.jpg"
   },
   {
@@ -222,7 +222,7 @@ const menuData = [
     name_en: "Quarter and Quarter Pizza",
     desc_ar: "صوص، جبنة، هوت دوغ، حبش، بيبيروني، ذرة",
     desc_en: "Sauce, Cheese, Hot Dog, Turkey, Pepperoni, Corn",
-    prices: { xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
+    prices: { xsmall: "XXX", small: 1150, medium: 1600, large: 2200 },
     image: "images/pizzas/مشكلة.jpg"
   },
   {
@@ -232,7 +232,7 @@ const menuData = [
     name_en: "Hot Meats (Third and Third)",
     desc_ar: "حسب الطلب",
     desc_en: "As per order",
-    prices: { xsmall: "XXX", small: 1000, medium: 1450, large: 2050 },
+    prices: { xsmall: "XXX", small: 1150, medium: 1600, large: 2200 },
     image: "images/pizzas/كل تلت شكل.jpg"
   },
 
