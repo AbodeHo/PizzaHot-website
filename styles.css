@@ -594,6 +594,9 @@ h1, h2, h3 {
 }
 
 .pizza-price {
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
     font-family: var(--body-font);
     font-size: clamp(1rem, 3.2vw, 1.5rem);
     font-weight: 800;
@@ -800,9 +803,8 @@ h1, h2, h3 {
 .price-section { margin-bottom: 1.5rem; }
 .modal-price-tag { margin-bottom: 1.25rem; }
 
-.dual-price-wrapper {
+.price-box {
     display: flex;
-    gap: clamp(0.75rem, 2vw, 1.25rem);
     margin-bottom: 1.75rem;
     background: rgba(255, 255, 255, 0.03);
     padding: clamp(1rem, 3vw, 1.5rem);
@@ -810,55 +812,24 @@ h1, h2, h3 {
     border: 1px solid var(--border-color);
 }
 
-.price-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.price-box.new {
-    border-right: 1px solid var(--border-color);
-    padding-right: clamp(0.75rem, 2vw, 1.25rem);
-}
-
-[dir="rtl"] .price-box.new {
-    border-right: none;
-    border-left: 1px solid var(--border-color);
-    padding-right: 0;
-    padding-left: clamp(0.75rem, 2vw, 1.25rem);
-}
-
-.price-box .price-label {
-    font-family: var(--body-font);
-    font-size: clamp(0.68rem, 2vw, 0.82rem);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-muted);
-    font-weight: 700;
-}
-
-.price-box .price-value {
+.price-value {
     font-family: var(--body-font);
     font-size: clamp(1.5rem, 5vw, 2.2rem);
     font-weight: 800;
     letter-spacing: -0.5px;
     line-height: 1.1;
+    min-height: 1.1em;
+    overflow-wrap: anywhere;
 }
 
-.price-box.new .price-value {
+.price-box .price-value {
     background: linear-gradient(135deg, var(--primary-light), var(--primary));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.price-box.old .price-value {
-    color: var(--text-soft);
-    opacity: 0.7;
-}
-
-.price-box .price-value::after {
+.price-value:not(:empty)::after {
     content: ' SYP';
     font-size: 0.55em;
     font-weight: 600;
@@ -879,8 +850,8 @@ h1, h2, h3 {
 
 /* Size Selector */
 .size-selector {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
     margin-top: 0.75rem;
 }
@@ -900,6 +871,17 @@ h1, h2, h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.size-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.size-btn .price-value {
+    font-size: 1em;
 }
 
 .size-btn:hover {
@@ -1405,6 +1387,7 @@ h1, h2, h3 {
 }
 
 @media (max-width: 380px) {
+    .size-selector { grid-template-columns: 1fr; }
     .logo-text { font-size: 0.95rem; }
     .nav-logo { height: 42px; }
     .lang-btn { padding: 0.35rem 0.55rem; font-size: 0.7rem; }
