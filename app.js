@@ -14,7 +14,7 @@ const menuData = [
     name_en: "Four Seasons",
     desc_ar: "فليفلة، بندورة، زيتون، فطر",
     desc_en: "Peppers, Tomatoes, Olives, Mushrooms",
-    prices: { small: 850, medium: 1100, large: 1650 },
+    prices: { XSmall: 500 ,small: 850, medium: 1100, large: 1650 },
     image: "images/pizzas/فصول.jpg"
   },
   {
