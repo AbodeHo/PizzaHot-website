@@ -995,7 +995,17 @@ window.switchBranch = function (branchKey) {
     item.classList.remove('active');
   });
   const activeEl = document.getElementById(`branch-${branchKey}`);
-  if (activeEl) activeEl.classList.add('active');
+  if (activeEl) {
+    activeEl.classList.add('active');
+    // Keep the destination explicit, including after a language change.
+    const branchName = activeEl.querySelector('h4');
+    const directionsLabel = document.getElementById('directionsLabel');
+    if (branchName && directionsLabel) {
+      directionsLabel.setAttribute('data-ar', `فتح موقع فرع ${branchName.getAttribute('data-ar')}`);
+      directionsLabel.setAttribute('data-en', `Open ${branchName.getAttribute('data-en')} in Maps`);
+      directionsLabel.innerText = directionsLabel.getAttribute(`data-${currentLang}`);
+    }
+  }
 
   // Update Map Iframe
   const mapIframe = document.getElementById('contactMap');
